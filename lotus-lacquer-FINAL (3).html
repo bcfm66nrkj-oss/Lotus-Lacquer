@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lotus Lacquer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>/* ===========================
+   LOTUS LACQUER — STYLESHEET
+   Beachy • Feminine • Bold
+   =========================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink-deep:   #d63384;
+  --pink-mid:    #e91e8c;
+  --pink-soft:   #f48fb1;
+  --pink-pale:   #fce4ec;
+  --coral:       #ff6b8a;
+  --peach:       #ffb3ba;
+  --sand:        #fff8f0;
+  --ocean-light: #b2dfdb;
+  --ocean-mid:   #80cbc4;
+  --ocean-deep:  #26a69a;
+  --cream:       #fffaf5;
+  --text-dark:   #2a1a1a;
+  --text-mid:    #5a3a3a;
+  --text-light:  #9a6a6a;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Cormorant Garamond', Georgia, serif;
+  --font-ui:      'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ======================== */
+/* OCEAN BACKGROUND         */
+/* ======================== */
+
+.ocean-bg {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 220px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  background-repeat: repeat-x;
+  border-radius: 1000px 1000px 0 0;
+}
+
+.wave1 {
+  background: rgba(176, 223, 219, 0.35);
+  bottom: 0;
+  animation: wave-anim 8s ease-in-out infinite;
+  border-radius: 50% 50% 0 0 / 60px 60px 0 0;
+  height: 80px;
+}
+
+.wave2 {
+  background: rgba(178, 223, 219, 0.2);
+  bottom: 20px;
+  animation: wave-anim 11s ease-in-out infinite reverse;
+  height: 90px;
+  opacity: 0.6;
+}
+
+.wave3 {
+  background: rgba(244, 143, 177, 0.15);
+  bottom: 35px;
+  animation: wave-anim 14s ease-in-out infinite;
+  height: 70px;
+  opacity: 0.5;
+}
+
+@keyframes wave-anim {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50%       { transform: translateX(-25%) scaleY(1.1); }
+}
+
+/* ======================== */
+/* HERO SECTION             */
+/* ======================== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(
+    160deg,
+    #fff0f5 0%,
+    #fce4ec 30%,
+    #fff8f0 55%,
+    #e0f7fa 80%,
+    #b2ebf2 100%
+  );
+  overflow: hidden;
+  text-align: center;
+  z-index: 1;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 30%, rgba(233, 30, 140, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 70%, rgba(38, 166, 154, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Floating petals */
+.floating-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  font-size: 1.8rem;
+  animation: float-petal 10s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+.petal:nth-child(1) { top: 12%; left: 8%;   animation-delay: 0s;    font-size: 1.5rem; }
+.petal:nth-child(2) { top: 25%; left: 88%;  animation-delay: 2s;    font-size: 2rem; }
+.petal:nth-child(3) { top: 60%; left: 5%;   animation-delay: 4s;    font-size: 1.2rem; }
+.petal:nth-child(4) { top: 70%; left: 92%;  animation-delay: 1s;    font-size: 1.6rem; }
+.petal:nth-child(5) { top: 40%; left: 92%;  animation-delay: 3s;    font-size: 1.4rem; }
+.petal:nth-child(6) { top: 80%; left: 15%;  animation-delay: 5s;    font-size: 1.8rem; }
+
+@keyframes float-petal {
+  0%, 100% { transform: translateY(0) rotate(0deg);   }
+  33%       { transform: translateY(-20px) rotate(8deg); }
+  66%       { transform: translateY(10px) rotate(-5deg); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tagline {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--pink-mid);
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+  animation: fade-up 0.8s ease both;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(5rem, 16vw, 11rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: var(--pink-deep);
+  text-shadow:
+    4px 4px 0px rgba(233,30,140,0.15),
+    0 0 80px rgba(233,30,140,0.12);
+  animation: fade-up 0.9s 0.15s ease both;
+  background: linear-gradient(135deg, #d63384 0%, #e91e8c 40%, #ff6b8a 70%, #26a69a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--text-mid);
+  letter-spacing: 0.08em;
+  margin-top: 1.2rem;
+  animation: fade-up 1s 0.3s ease both;
+}
+
+.hero-shells {
+  font-size: 1.5rem;
+  margin-top: 1.5rem;
+  animation: fade-up 1.1s 0.45s ease both;
+  letter-spacing: 0.5rem;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--text-light);
+  letter-spacing: 0.12em;
+  animation: bounce-down 2s infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+/* ======================== */
+/* SERVICES SECTION         */
+/* ======================== */
+
+.services {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 2rem 8rem;
+  background: linear-gradient(180deg, #fff8f0 0%, #fce4ec 50%, #e0f7fa 100%);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--pink-deep);
+  margin-bottom: 0.5rem;
+}
+
+.shell-divider {
+  font-size: 1.2rem;
+  color: var(--text-light);
+  letter-spacing: 0.5rem;
+}
+
+.cards-container {
+  display: flex;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.service-card {
+  background: white;
+  border-radius: 28px;
+  padding: 2.5rem 2rem 2rem;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  box-shadow:
+    0 4px 24px rgba(214, 51, 132, 0.08),
+    0 1px 4px rgba(0,0,0,0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  text-align: center;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--pink-deep), var(--coral), var(--ocean-mid));
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 12px 40px rgba(214, 51, 132, 0.14),
+    0 4px 12px rgba(0,0,0,0.06);
+}
+
+.card-badge {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: var(--pink-pale);
+  color: var(--pink-deep);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+
+.card-icon-area {
+  margin-bottom: 1.2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.nail-svg, .outfit-svg {
+  width: 130px;
+  height: 130px;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+  margin-bottom: 0.7rem;
+}
+
+.card-desc {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+
+.card-perks {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 1.8rem;
+  display: inline-block;
+}
+
+.card-perks li {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  padding: 4px 0;
+}
+
+.cta-btn {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 1rem 2.5rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.25s ease;
+  width: 100%;
+}
+
+.nail-btn {
+  background: linear-gradient(135deg, var(--pink-deep), var(--coral));
+  color: white;
+  box-shadow: 0 4px 16px rgba(214,51,132,0.3);
+}
+
+.nail-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(214,51,132,0.4);
+}
+
+.outfit-btn {
+  background: linear-gradient(135deg, var(--ocean-deep), var(--ocean-mid));
+  color: white;
+  box-shadow: 0 4px 16px rgba(38,166,154,0.3);
+}
+
+.outfit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(38,166,154,0.4);
+}
+
+/* ======================== */
+/* FOOTER                   */
+/* ======================== */
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  background: var(--pink-deep);
+  text-align: center;
+  padding: 3rem 2rem 2rem;
+  color: white;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+
+.footer-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-bottom: 1.5rem;
+}
+
+.footer-copy {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  opacity: 0.6;
+}
+
+/* ======================== */
+/* PAGE OVERLAY / FLOW      */
+/* ======================== */
+
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    #fff0f5 0%,
+    #fce4ec 40%,
+    #e0f7fa 100%
+  );
+  z-index: 100;
+  overflow-y: auto;
+  display: none;
+  animation: overlay-in 0.35s ease;
+}
+
+.page-overlay.active {
+  display: block;
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.flow-container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 5rem 2rem 4rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.close-btn {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.5rem;
+  background: white;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--pink-deep);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  z-index: 200;
+  transition: transform 0.2s;
+}
+
+.close-btn:hover { transform: scale(1.1); }
+
+.flow-step {
+  display: none;
+  width: 100%;
+  text-align: center;
+  animation: step-in 0.35s ease;
+}
+
+.flow-step.active { display: block; }
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.step-badge {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--pink-mid);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.step-nail-art {
+  margin: 0 auto 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.flow-step h2 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+  margin-bottom: 0.5rem;
+}
+
+.step-desc {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--text-mid);
+  margin-bottom: 2rem;
+}
+
+/* ======================== */
+/* FORM INPUTS              */
+/* ======================== */
+
+.input-group {
+  margin-bottom: 1.2rem;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  border: 2px solid #f0c0d0;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  background: white;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: var(--pink-mid);
+  box-shadow: 0 0 0 4px rgba(233,30,140,0.08);
+}
+
+.or-divider {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1rem;
+  letter-spacing: 0.1em;
+}
+
+/* ======================== */
+/* BUTTONS                  */
+/* ======================== */
+
+.next-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--pink-deep), var(--coral));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  margin-top: 0.5rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(214,51,132,0.25);
+}
+
+.next-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(214,51,132,0.35);
+}
+
+.next-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  cursor: pointer;
+  margin-top: 0.8rem;
+  padding: 0.4rem;
+  transition: color 0.2s;
+  width: 100%;
+}
+
+.back-btn:hover { color: var(--pink-deep); }
+
+.purchase-btn {
+  background: linear-gradient(135deg, var(--ocean-deep), var(--ocean-mid));
+  box-shadow: 0 4px 16px rgba(38,166,154,0.25);
+}
+
+.purchase-btn:hover:not(:disabled) {
+  box-shadow: 0 8px 24px rgba(38,166,154,0.35);
+}
+
+/* ======================== */
+/* CALENDAR                 */
+/* ======================== */
+
+.calendar-wrapper {
+  background: white;
+  border-radius: 20px;
+  padding: 1.4rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 2px 16px rgba(214,51,132,0.08);
+  width: 100%;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.cal-header span {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+
+.cal-nav {
+  background: var(--pink-pale);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--pink-deep);
+  transition: background 0.2s;
+}
+
+.cal-nav:hover { background: var(--pink-soft); color: white; }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day-header {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-light);
+  text-align: center;
+  padding: 4px 0;
+  letter-spacing: 0.08em;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  color: var(--text-dark);
+}
+
+.cal-day:hover:not(.disabled):not(.empty) {
+  background: var(--pink-pale);
+  color: var(--pink-deep);
+}
+
+.cal-day.selected {
+  background: linear-gradient(135deg, var(--pink-deep), var(--coral));
+  color: white;
+  font-weight: 500;
+}
+
+.cal-day.today {
+  border: 2px solid var(--pink-soft);
+  font-weight: 600;
+}
+
+.cal-day.disabled {
+  color: #ddd;
+  cursor: not-allowed;
+}
+
+.cal-day.empty { cursor: default; }
+
+/* ======================== */
+/* TIME SLOTS               */
+/* ======================== */
+
+.time-picker {
+  width: 100%;
+  margin-bottom: 1.2rem;
+}
+
+.time-label {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  margin-bottom: 0.6rem;
+  text-align: left;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.time-slot {
+  padding: 0.6rem 0.4rem;
+  background: white;
+  border: 2px solid #f0c0d0;
+  border-radius: 12px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: var(--text-mid);
+  transition: all 0.18s ease;
+}
+
+.time-slot:hover {
+  border-color: var(--pink-mid);
+  color: var(--pink-deep);
+}
+
+.time-slot.selected {
+  background: var(--pink-deep);
+  border-color: var(--pink-deep);
+  color: white;
+  font-weight: 500;
+}
+
+/* ======================== */
+/* PRICING NOTICE           */
+/* ======================== */
+
+.pricing-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: linear-gradient(135deg, #fff8e1, #fff3cd);
+  border: 2px solid #ffcc80;
+  border-radius: 16px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.4rem;
+  text-align: left;
+}
+
+.notice-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.pricing-notice strong {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e65100;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.pricing-notice p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: #8d5524;
+  line-height: 1.5;
+}
+
+/* ======================== */
+/* SUCCESS SCREEN           */
+/* ======================== */
+
+.success-animation {
+  font-size: 5rem;
+  animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin-bottom: 1rem;
+}
+
+@keyframes pop-in {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+.success-details {
+  background: white;
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  margin: 1.2rem 0;
+  text-align: left;
+  width: 100%;
+  box-shadow: 0 2px 12px rgba(214,51,132,0.08);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--text-mid);
+}
+
+.success-note {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-mid);
+  margin-bottom: 0.5rem;
+}
+
+.success-reminder {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--pink-deep);
+  background: var(--pink-pale);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+
+/* ======================== */
+/* UPLOAD ZONES             */
+/* ======================== */
+
+.upload-section {
+  width: 100%;
+  margin-bottom: 1.2rem;
+}
+
+.inspo-section {
+  margin-top: 0.5rem;
+}
+
+.inspo-label {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.upload-zone {
+  background: white;
+  border: 2.5px dashed #f0c0d0;
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upload-zone:hover {
+  border-color: var(--pink-mid);
+  background: var(--pink-pale);
+}
+
+.upload-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.upload-zone p {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  margin-bottom: 0.2rem;
+}
+
+.upload-zone p strong {
+  color: var(--pink-deep);
+}
+
+.upload-sub {
+  font-size: 0.8rem !important;
+  color: var(--text-light) !important;
+}
+
+.upload-count {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--text-light);
+  text-align: right;
+  margin-top: 0.4rem;
+}
+
+.image-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 0.8rem;
+}
+
+.preview-thumb {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--pink-pale);
+}
+
+/* ======================== */
+/* STRIPE                   */
+/* ======================== */
+
+.stripe-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0 1.2rem;
+  padding: 0.8rem;
+  background: #f0f9ff;
+  border-radius: 12px;
+  border: 1.5px solid #b3d9f2;
+}
+
+.stripe-notice p {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: #1a73e8;
+}
+
+.stripe-logo {
+  height: 20px;
+  width: auto;
+}
+
+.stripe-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.stripe-modal-overlay.active {
+  display: flex;
+}
+
+.stripe-modal {
+  background: white;
+  border-radius: 24px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.stripe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1.5px solid #f0f0f0;
+}
+
+.stripe-secure {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: #27ae60;
+  font-weight: 500;
+}
+
+.stripe-product {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.stripe-amount {
+  font-family: var(--font-ui);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+  margin-bottom: 1.5rem;
+}
+
+.stripe-form { margin-bottom: 1rem; }
+
+.stripe-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+/* ======================== */
+/* RESPONSIVE               */
+/* ======================== */
+
+@media (max-width: 640px) {
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .image-preview-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stripe-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Location cards */
+.location-options { display:flex; flex-direction:column; gap:0.8rem; width:100%; }
+.location-card {
+  display:flex; align-items:center; gap:1rem;
+  background:white; border:2.5px solid #f0c0d0; border-radius:18px;
+  padding:1.2rem 1.4rem; cursor:pointer; transition:all 0.2s;
+  text-align:left;
+}
+.location-card:hover { border-color:var(--pink-mid); background:var(--pink-pale); }
+.location-card.selected { border-color:var(--pink-deep); background:var(--pink-pale); box-shadow:0 0 0 3px rgba(214,51,132,0.15); }
+.location-card .loc-icon { font-size:2rem; flex-shrink:0; }
+.location-card strong { font-family:var(--font-ui); font-size:1rem; font-weight:600; color:var(--pink-deep); }
+.location-card p { font-family:var(--font-body); font-size:0.9rem; color:var(--text-mid); margin-top:2px; }
+.fee-tag { background:var(--pink-deep); color:white; font-family:var(--font-ui); font-size:0.72rem; font-weight:500; padding:2px 8px; border-radius:20px; }
+
+/* Policy box */
+.policy-box {
+  background:white; border-radius:18px; padding:1.4rem;
+  margin-bottom:1.2rem; width:100%; text-align:left;
+  box-shadow:0 2px 12px rgba(214,51,132,0.08);
+}
+.policy-title { font-family:var(--font-display); font-size:1.1rem; color:var(--pink-deep); margin-bottom:1rem; }
+.policy-item { display:flex; align-items:flex-start; gap:0.8rem; margin-bottom:0.9rem; font-family:var(--font-ui); font-size:0.88rem; color:var(--text-mid); line-height:1.5; }
+.policy-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; margin-top:3px; }
+
+/* Agree box */
+.agree-box {
+  display:flex; align-items:center; gap:0.8rem;
+  background:var(--pink-pale); border:2px solid var(--pink-soft);
+  border-radius:14px; padding:1rem 1.2rem; cursor:pointer;
+  margin-bottom:1.2rem; width:100%; transition:all 0.2s;
+}
+.agree-box:hover { border-color:var(--pink-mid); }
+.agree-box p { font-family:var(--font-ui); font-size:0.88rem; color:var(--text-mid); text-align:left; }
+.agree-check {
+  width:28px; height:28px; border-radius:8px; border:2.5px solid var(--pink-soft);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; color:white; background:white; flex-shrink:0; transition:all 0.2s;
+}
+.agree-check.checked { background:var(--pink-deep); border-color:var(--pink-deep); }
+
+/* Service menu */
+.service-menu { width:100%; margin-bottom:0.8rem; }
+.menu-item {
+  display:flex; align-items:center; gap:0.8rem;
+  background:white; border:2.5px solid #f0c0d0; border-radius:16px;
+  padding:1rem 1.2rem; cursor:pointer; transition:all 0.2s;
+  margin-bottom:0.6rem; text-align:left;
+}
+.menu-item:hover { border-color:var(--pink-mid); background:var(--pink-pale); }
+.menu-item.selected { border-color:var(--pink-deep); background:var(--pink-pale); box-shadow:0 0 0 3px rgba(214,51,132,0.12); }
+.menu-emoji { font-size:1.6rem; flex-shrink:0; }
+.menu-info { flex:1; }
+.menu-info strong { font-family:var(--font-ui); font-size:0.95rem; color:var(--text-dark); display:block; }
+.menu-price { font-family:var(--font-display); font-size:1.1rem; font-weight:700; color:var(--pink-deep); }
+.menu-divider { font-family:var(--font-ui); font-size:0.78rem; color:var(--text-light); text-align:center; letter-spacing:0.1em; padding:0.4rem 0 0.6rem; }
+.addon-check { width:24px; height:24px; border-radius:6px; border:2px solid #f0c0d0; display:flex; align-items:center; justify-content:center; font-size:0.8rem; color:white; background:white; flex-shrink:0; transition:all 0.2s; }
+.menu-item.selected .addon-check { background:var(--pink-deep); border-color:var(--pink-deep); }
+.price-total { display:flex; align-items:center; justify-content:space-between; background:linear-gradient(135deg,var(--pink-pale),#fff); border:2px solid var(--pink-soft); border-radius:14px; padding:0.9rem 1.2rem; font-family:var(--font-ui); font-size:0.9rem; color:var(--text-mid); margin-top:0.4rem; }
+.price-total strong { font-family:var(--font-display); font-size:1.4rem; color:var(--pink-deep); }
+</style>
+</head>
+<body>
+
+  <!-- WAVE BACKGROUND -->
+  <div class="ocean-bg">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="floating-petals">
+      <span class="petal">🌸</span>
+      <span class="petal">🌺</span>
+      <span class="petal">✨</span>
+      <span class="petal">🌸</span>
+      <span class="petal">💅</span>
+      <span class="petal">🌺</span>
+    </div>
+    <div class="hero-content">
+      <p class="hero-tagline">~ beauty meets the shore ~</p>
+      <h1 class="hero-title">Lotus<br/>Lacquer</h1>
+      <p class="hero-sub">nails &amp; style, curated just for you</p>
+      <div class="hero-shells">🐚 &nbsp;&nbsp; 🌊 &nbsp;&nbsp; 🐚</div>
+    </div>
+    <div class="scroll-hint">scroll to explore ↓</div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="services" id="services">
+    <div class="section-header">
+      <h2>what we offer</h2>
+      <div class="shell-divider">— 🐚 —</div>
+    </div>
+
+    <div class="cards-container">
+
+      <!-- NAIL APPOINTMENT CARD -->
+      <div class="service-card nail-card">
+        <div class="card-badge">✨ trending</div>
+        <div class="card-icon-area">
+          <svg class="nail-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="bg1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" style="stop-color:#fce4ec"/>
+                <stop offset="100%" style="stop-color:#f8bbd0"/>
+              </radialGradient>
+            </defs>
+            <!-- Palm background blob -->
+            <ellipse cx="60" cy="75" rx="42" ry="32" fill="#fce4ec" opacity="0.6"/>
+            <!-- Fingers -->
+            <rect x="22" y="28" width="14" height="38" rx="7" fill="#f48fb1"/>
+            <rect x="40" y="18" width="14" height="48" rx="7" fill="#ec407a"/>
+            <rect x="58" y="15" width="14" height="50" rx="7" fill="#f06292"/>
+            <rect x="76" y="20" width="14" height="46" rx="7" fill="#ec407a"/>
+            <rect x="93" y="32" width="11" height="34" rx="5.5" fill="#f48fb1"/>
+            <!-- Nails -->
+            <rect x="23" y="28" width="12" height="14" rx="6" fill="#fff"/>
+            <rect x="41" y="18" width="12" height="16" rx="6" fill="#fff"/>
+            <rect x="59" y="15" width="12" height="17" rx="6" fill="#fff"/>
+            <rect x="77" y="20" width="12" height="15" rx="6" fill="#fff"/>
+            <rect x="94" y="32" width="9" height="12" rx="4.5" fill="#fff"/>
+            <!-- Nail color overlays -->
+            <rect x="25" y="30" width="8" height="10" rx="4" fill="#e91e8c" opacity="0.7"/>
+            <rect x="43" y="20" width="8" height="12" rx="4" fill="#e91e8c" opacity="0.8"/>
+            <rect x="61" y="17" width="8" height="13" rx="4" fill="#e91e8c" opacity="0.9"/>
+            <rect x="79" y="22" width="8" height="11" rx="4" fill="#e91e8c" opacity="0.8"/>
+            <rect x="96" y="34" width="6" height="8" rx="3" fill="#e91e8c" opacity="0.7"/>
+            <!-- Sparkles -->
+            <text x="30" y="15" font-size="10">✨</text>
+            <text x="70" y="10" font-size="8">💅</text>
+            <text x="90" y="18" font-size="9">✨</text>
+          </svg>
+        </div>
+        <h3>nail appointment</h3>
+        <p class="card-desc">Gorgeous, long-lasting nails with our expert nail artists. From simple manis to full nail art — we've got you.</p>
+        <ul class="card-perks">
+          <li>🌸 custom nail art</li>
+          <li>🌊 gel &amp; acrylic options</li>
+          <li>✨ starts at just $25</li>
+          <li>💳 cash, PayPal, or Zelle</li>
+        </ul>
+        <button class="cta-btn nail-btn" onclick="showPage('nail-booking')">book now 💅</button>
+      </div>
+
+      <!-- OUTFIT HELP CARD -->
+      <div class="service-card outfit-card">
+        <div class="card-badge">🌟 new</div>
+        <div class="card-icon-area">
+          <svg class="outfit-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Hanger -->
+            <path d="M60 20 Q60 12 52 12 Q44 12 44 18" stroke="#e91e8c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <line x1="60" y1="20" x2="25" y2="40" stroke="#e91e8c" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="60" y1="20" x2="95" y2="40" stroke="#e91e8c" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Dress body -->
+            <path d="M30 42 L25 50 L22 90 Q22 95 30 95 L90 95 Q98 95 98 90 L95 50 L90 42 Z" fill="#fce4ec"/>
+            <!-- Dress neckline and detail -->
+            <path d="M30 42 Q60 55 90 42" fill="#f8bbd0" stroke="#f48fb1" stroke-width="1"/>
+            <!-- Pattern dots on dress -->
+            <circle cx="40" cy="65" r="3" fill="#e91e8c" opacity="0.5"/>
+            <circle cx="55" cy="72" r="3" fill="#e91e8c" opacity="0.5"/>
+            <circle cx="70" cy="60" r="3" fill="#e91e8c" opacity="0.5"/>
+            <circle cx="80" cy="75" r="3" fill="#e91e8c" opacity="0.5"/>
+            <circle cx="48" cy="82" r="3" fill="#e91e8c" opacity="0.4"/>
+            <!-- Stars -->
+            <text x="5" y="35" font-size="11">⭐</text>
+            <text x="100" y="30" font-size="9">🌟</text>
+            <text x="50" y="115" font-size="10">✨</text>
+          </svg>
+        </div>
+        <h3>outfit styling</h3>
+        <p class="card-desc">Share your closet, get a curated look. Upload your pieces and inspiration — we'll craft your perfect outfits.</p>
+        <ul class="card-perks">
+          <li>👗 upload up to 26 closet items</li>
+          <li>📸 share your style inspo</li>
+          <li>🌺 personal style curation</li>
+          <li>💳 pay via PayPal or Zelle — (716) 222-0719</li>
+        </ul>
+        <button class="cta-btn outfit-btn" onclick="showPage('outfit-purchase')">get styled 👗</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p class="footer-logo">Lotus Lacquer</p>
+    <p class="footer-sub">🌸 beauty meets the shore 🌊</p>
+    <p class="footer-copy">© 2025 Lotus Lacquer. All rights reserved.</p>
+  </footer>
+
+  <!-- ===================== -->
+  <!-- NAIL BOOKING FLOW     -->
+  <!-- ===================== -->
+  <div class="page-overlay" id="nail-booking">
+    <div class="flow-container">
+      <button class="close-btn" onclick="closePage('nail-booking')">✕</button>
+
+      <!-- Step 1: Email -->
+      <div class="flow-step active" id="nail-step-1">
+        <div class="step-badge">step 1 of 7</div>
+        <div class="step-nail-art">
+          <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" style="width:180px;height:70px;">
+            <rect x="5" y="20" width="28" height="45" rx="14" fill="#f48fb1"/>
+            <rect x="38" y="10" width="28" height="55" rx="14" fill="#ec407a"/>
+            <rect x="71" y="7" width="28" height="58" rx="14" fill="#e91e63"/>
+            <rect x="104" y="12" width="28" height="52" rx="14" fill="#ec407a"/>
+            <rect x="136" y="24" width="24" height="40" rx="12" fill="#f48fb1"/>
+            <rect x="7" y="22" width="24" height="18" rx="12" fill="white" opacity="0.8"/>
+            <rect x="40" y="12" width="24" height="20" rx="12" fill="white" opacity="0.8"/>
+            <rect x="73" y="9" width="24" height="22" rx="12" fill="white" opacity="0.8"/>
+            <rect x="106" y="14" width="24" height="19" rx="12" fill="white" opacity="0.8"/>
+            <rect x="138" y="26" width="20" height="16" rx="10" fill="white" opacity="0.8"/>
+            <text x="150" y="18" font-size="14">✨</text>
+            <text x="165" y="35" font-size="12">💅</text>
+          </svg>
+        </div>
+        <h2>let's get you booked! 💅</h2>
+        <p class="step-desc">first, what's your email address?</p>
+        <div class="input-group">
+          <label>email address</label>
+          <input type="email" id="nail-email" placeholder="hello@example.com" />
+        </div>
+        <button class="next-btn" onclick="nailNext(1)">next →</button>
+      </div>
+
+      <!-- Step 2: First Name -->
+      <div class="flow-step" id="nail-step-2">
+        <div class="step-badge">step 2 of 7</div>
+        <h2>nice to meet you! 🌸</h2>
+        <p class="step-desc">what's your first name?</p>
+        <div class="input-group">
+          <label>first name</label>
+          <input type="text" id="nail-name" placeholder="your name" />
+        </div>
+        <button class="next-btn" onclick="nailNext(2)">next →</button>
+        <button class="back-btn" onclick="nailBack(2)">← back</button>
+      </div>
+
+      <!-- Step 3: Calendar -->
+      <div class="flow-step" id="nail-step-3">
+        <div class="step-badge">step 3 of 7</div>
+        <h2>pick your time ✨</h2>
+        <p class="step-desc">choose a date and time for your appointment</p>
+        <div class="calendar-wrapper">
+          <div class="cal-header">
+            <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+            <span id="cal-month-label"></span>
+            <button class="cal-nav" onclick="changeMonth(1)">›</button>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+        <div class="time-picker" id="time-picker" style="display:none;">
+          <p class="time-label">select a time:</p>
+          <div class="time-slots">
+            <button class="time-slot" onclick="selectTime(this)">10:00 AM</button>
+            <button class="time-slot" onclick="selectTime(this)">11:00 AM</button>
+            <button class="time-slot" onclick="selectTime(this)">12:00 PM</button>
+            <button class="time-slot" onclick="selectTime(this)">1:00 PM</button>
+            <button class="time-slot" onclick="selectTime(this)">2:00 PM</button>
+            <button class="time-slot" onclick="selectTime(this)">3:00 PM</button>
+            <button class="time-slot" onclick="selectTime(this)">4:00 PM</button>
+            <button class="time-slot" onclick="selectTime(this)">5:00 PM</button>
+          </div>
+        </div>
+        <div class="pricing-notice">
+          <div class="notice-icon">💰</div>
+          <div>
+            <strong>pricing starts at $25</strong>
+            <p>we accept <strong>cash</strong>, <strong>PayPal</strong>, or <strong>Zelle</strong></p>
+            <p style="margin-top:6px;">
+              <a href="https://paypal.me/7162220719" target="_blank" style="color:#003087;font-weight:600;text-decoration:none;">💙 PayPal: (716) 222-0719</a><br/>
+              <span style="color:#6d1ed4;font-weight:600;">💜 Zelle: (716) 222-0719</span>
+            </p>
+          </div>
+        </div>
+        <button class="next-btn" onclick="nailNext(3)" id="nail-step3-next" disabled>next →</button>
+        <button class="back-btn" onclick="nailBack(3)">← back</button>
+      </div>
+
+      <!-- Step 4: Service/Pricing Selection -->
+      <div class="flow-step" id="nail-step-4">
+        <div class="step-badge">step 4 of 7</div>
+        <h2>pick your service 💅</h2>
+        <p class="step-desc">select what you'd like done — add-ons can be combined!</p>
+        <div class="pricing-notice" style="margin-bottom:1rem; background:linear-gradient(135deg,#fff8e1,#fff3cd); border-color:#ffcc80;">
+          <div class="notice-icon">💡</div>
+          <div><strong>heads up!</strong><p>this is just an estimate — you will <strong>not</strong> be paying anything until you are in person!</p></div>
+        </div>
+
+        <div class="service-menu">
+          <div class="menu-item base-service" onclick="selectService(this, 'Gel Manicure', 25)">
+            <div class="menu-emoji">💅</div>
+            <div class="menu-info">
+              <strong>Gel Manicure</strong>
+              <span class="menu-price">$25</span>
+            </div>
+          </div>
+          <div class="menu-item base-service" onclick="selectService(this, 'GelX One Color', 36)">
+            <div class="menu-emoji">💗</div>
+            <div class="menu-info">
+              <strong>GelX One Color</strong>
+              <span class="menu-price">$36</span>
+            </div>
+          </div>
+          <div class="menu-item base-service" onclick="selectService(this, 'French Nails', 45)">
+            <div class="menu-emoji">🤍</div>
+            <div class="menu-info">
+              <strong>French Nails</strong>
+              <span class="menu-price">$45</span>
+            </div>
+          </div>
+
+          <div class="menu-divider">✨ add-ons (select any)</div>
+
+          <div class="menu-item addon-item" onclick="toggleAddon(this, 'Additional Color', 4)">
+            <div class="menu-emoji">🎨</div>
+            <div class="menu-info">
+              <strong>Additional Color</strong>
+              <span class="menu-price">+$4</span>
+            </div>
+            <div class="addon-check">✓</div>
+          </div>
+          <div class="menu-item addon-item" onclick="toggleAddon(this, 'Chrome', 3)">
+            <div class="menu-emoji">✨</div>
+            <div class="menu-info">
+              <strong>Chrome</strong>
+              <span class="menu-price">+$3</span>
+            </div>
+            <div class="addon-check">✓</div>
+          </div>
+          <div class="menu-item addon-item" onclick="toggleAddon(this, 'Charms', 5)">
+            <div class="menu-emoji">🎀</div>
+            <div class="menu-info">
+              <strong>Charms</strong>
+              <span class="menu-price">+$5</span>
+            </div>
+            <div class="addon-check">✓</div>
+          </div>
+          <div class="menu-item addon-item" onclick="toggleAddon(this, 'Intricate Designs', 13)">
+            <div class="menu-emoji">🌸</div>
+            <div class="menu-info">
+              <strong>Intricate Designs</strong>
+              <span class="menu-price">+$10–17</span>
+            </div>
+            <div class="addon-check">✓</div>
+          </div>
+        </div>
+
+        <div class="price-total" id="price-total" style="display:none;">
+          <span>estimated total:</span>
+          <strong id="price-total-amount">$0</strong>
+        </div>
+
+        <button class="next-btn" onclick="nailNext(4)" style="margin-top:1rem;">next →</button>
+        <button class="back-btn" onclick="nailBack(4)">← back</button>
+      </div>
+
+      <!-- Step 5: Nail Inspo Upload -->
+      <div class="flow-step" id="nail-step-5">
+        <div class="step-badge">step 5 of 7</div>
+        <h2>nail inspo 💅</h2>
+        <p class="step-desc">upload up to 3 photos of nail styles you love! (optional but helps us a lot)</p>
+        <div class="upload-section">
+          <div class="upload-zone" id="nail-inspo-zone" onclick="document.getElementById('nail-inspo-input').click()">
+            <div class="upload-icon">💅</div>
+            <p><strong>inspo photos</strong></p>
+            <p class="upload-sub">up to 3 images · click or drag here</p>
+            <input type="file" id="nail-inspo-input" accept="image/*" multiple style="display:none" onchange="handleNailInspo(this)" />
+          </div>
+          <div class="upload-count" id="nail-inspo-count">0 / 3 photos uploaded</div>
+          <div class="image-preview-grid" id="nail-inspo-preview"></div>
+        </div>
+        <button class="next-btn" onclick="nailNext(5)">next →</button>
+        <button class="back-btn" onclick="nailBack(5)">← back</button>
+      </div>
+
+      <!-- Step 5: Location preference -->
+      <div class="flow-step" id="nail-step-6">
+        <div class="step-badge">step 6 of 7</div>
+        <h2>where should we meet? 🏡</h2>
+        <p class="step-desc">choose what works best for you</p>
+        <div class="location-options">
+          <div class="location-card" id="loc-come-to-me" onclick="selectLocation('come-to-me')">
+            <div class="loc-icon">🚗</div>
+            <div>
+              <strong>I come to you</strong>
+              <p>I'll travel to your location<br/><span class="fee-tag">+ $7 travel fee</span></p>
+            </div>
+          </div>
+          <div class="location-card" id="loc-come-to-her" onclick="selectLocation('come-to-her')">
+            <div class="loc-icon">🏡</div>
+            <div>
+              <strong>you come to me</strong>
+              <p>come to my place in Williamsville, NY</p>
+            </div>
+          </div>
+        </div>
+        <div id="address-input-box" style="display:none;margin-top:1rem;">
+          <div class="input-group">
+            <label>your address</label>
+            <input type="text" id="client-address" placeholder="123 Your Street, City, State" />
+          </div>
+        </div>
+        <div id="dog-notice" style="display:none;margin-top:1rem;" class="pricing-notice">
+          <div class="notice-icon">🐶</div>
+          <div>
+            <strong>heads up!</strong>
+            <p>I do have a big dog at my place — he is very friendly, just a little hyper! 🐾 The address will be sent to your email after booking!</p>
+          </div>
+        </div>
+        <button class="next-btn" id="nail-step6-next" onclick="nailNext(6)" style="margin-top:1rem;" disabled>next →</button>
+        <button class="back-btn" onclick="nailBack(6)">← back</button>
+      </div>
+
+      <!-- Step 7: Late fee policy -->
+      <div class="flow-step" id="nail-step-7">
+        <div class="step-badge">step 7 of 7</div>
+        <h2>one last thing 📋</h2>
+        <p class="step-desc">please read and agree to our late policy</p>
+        <div class="policy-box">
+          <p class="policy-title">⏰ late arrival policy</p>
+          <div class="policy-item">
+            <span class="policy-dot" style="background:#ffcc80;"></span>
+            <div><strong>25+ minutes late:</strong> a <strong>$10 late fee</strong> will be added to your total.</div>
+          </div>
+          <div class="policy-item">
+            <span class="policy-dot" style="background:#ef9a9a;"></span>
+            <div><strong>50+ minutes late:</strong> your appointment will be <strong>cancelled</strong> and a <strong>$25 fee</strong> is required before rebooking.</div>
+          </div>
+        </div>
+        <div class="agree-box" onclick="toggleAgree()">
+          <div class="agree-check" id="agree-check">✓</div>
+          <p>I have read and agree to the late arrival policy</p>
+        </div>
+        <button class="next-btn confirm-btn" onclick="confirmNail()" id="confirm-nail-btn" disabled>confirm booking 🌸</button>
+        <button class="back-btn" onclick="nailBack(6)">← back</button>
+      </div>
+
+      <!-- Success -->
+      <div class="flow-step" id="nail-success">
+        <div class="success-animation">🌺</div>
+        <h2>you're booked, babe! 🎉</h2>
+        <div class="success-details" id="nail-success-details"></div>
+        <p class="success-note">you'll receive a confirmation email from <strong>L0tusL4cqu3r@gmail.com</strong> within 24 hours with all your appointment details! 💅</p>
+        <p class="success-reminder">💰 remember: cash or paypal only, starting at $25</p>
+        <button class="next-btn" onclick="closePage('nail-booking')">back to home 🌊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== -->
+  <!-- OUTFIT PURCHASE FLOW  -->
+  <!-- ===================== -->
+  <div class="page-overlay" id="outfit-purchase">
+    <div class="flow-container">
+      <button class="close-btn" onclick="closePage('outfit-purchase')">✕</button>
+
+      <!-- Step 1: Name -->
+      <div class="flow-step active" id="outfit-step-1">
+        <div class="step-badge">step 1 of 3</div>
+        <h2>let's style you! 👗</h2>
+        <p class="step-desc">what's your name?</p>
+        <div class="input-group">
+          <label>full name</label>
+          <input type="text" id="outfit-name" placeholder="your name" />
+        </div>
+        <button class="next-btn" onclick="outfitNext(1)">next →</button>
+      </div>
+
+      <!-- Step 2: Contact -->
+      <div class="flow-step" id="outfit-step-2">
+        <div class="step-badge">step 2 of 3</div>
+        <h2>how can we reach you? 🌸</h2>
+        <p class="step-desc">email or phone number — your choice!</p>
+        <div class="input-group">
+          <label>email address</label>
+          <input type="email" id="outfit-email" placeholder="hello@example.com" />
+        </div>
+        <div class="or-divider">— or —</div>
+        <div class="input-group">
+          <label>phone number</label>
+          <input type="tel" id="outfit-phone" placeholder="(555) 000-0000" />
+        </div>
+        <button class="next-btn" onclick="outfitNext(2)">next →</button>
+        <button class="back-btn" onclick="outfitBack(2)">← back</button>
+      </div>
+
+      <!-- Step 3: Upload -->
+      <div class="flow-step" id="outfit-step-3">
+        <div class="step-badge">step 3 of 3</div>
+        <h2>share your closet ✨</h2>
+        <p class="step-desc">upload up to 26 clothing items — tops, bottoms, dresses, shoes, anything!</p>
+
+        <div class="upload-section">
+          <div class="upload-zone" id="closet-zone" onclick="document.getElementById('closet-input').click()">
+            <div class="upload-icon">👗</div>
+            <p><strong>closet items</strong></p>
+            <p class="upload-sub">up to 26 photos · click or drag here</p>
+            <input type="file" id="closet-input" accept="image/*" multiple style="display:none" onchange="handleClosetUpload(this)" />
+          </div>
+          <div class="upload-count" id="closet-count">0 / 26 items uploaded</div>
+          <div class="image-preview-grid" id="closet-preview"></div>
+        </div>
+
+        <div class="upload-section inspo-section">
+          <p class="inspo-label">✨ got style inspo? (optional)</p>
+          <div class="upload-zone inspo-zone" id="inspo-zone" onclick="document.getElementById('inspo-input').click()">
+            <div class="upload-icon">📸</div>
+            <p><strong>inspiration photos</strong></p>
+            <p class="upload-sub">screenshots, pinterest, anything goes!</p>
+            <input type="file" id="inspo-input" accept="image/*" multiple style="display:none" onchange="handleInspoUpload(this)" />
+          </div>
+          <div class="image-preview-grid" id="inspo-preview"></div>
+        </div>
+
+        <div class="pricing-notice" style="margin-top:0.5rem;">
+          <div class="notice-icon">💰</div>
+          <div>
+            <strong>payment — $15</strong>
+            <p>💙 <strong>PayPal:</strong> (716) 222-0719<br/>💜 <strong>Zelle:</strong> (716) 222-0719<br/><span style="font-size:0.85rem;color:#8d5524;">please pay after submitting your order!</span></p>
+          </div>
+        </div>
+
+        <button class="next-btn purchase-btn" onclick="processOutfitDirect()">purchase &amp; submit 🌺</button>
+        <button class="back-btn" onclick="outfitBack(3)">← back</button>
+      </div>
+
+      <!-- Success -->
+      <div class="flow-step" id="outfit-success">
+        <div class="success-animation">🌟</div>
+        <h2>you're all set! 🎉</h2>
+        <div class="success-details" id="outfit-success-details"></div>
+        <p class="success-note">we've received your closet &amp; style inspo! please send $15 via PayPal or Zelle to <strong>(716) 222-0719</strong> to complete your order. we'll get back to you within 48 hours! 👗</p>
+        <button class="next-btn" onclick="closePage('outfit-purchase')">back to home 🌊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRIPE MODAL (simulated checkout) -->
+  <div class="stripe-modal-overlay" id="stripe-modal">
+    <div class="stripe-modal">
+      <div class="stripe-header">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg" alt="Stripe" style="height:22px;" />
+        <span class="stripe-secure">🔒 secure checkout</span>
+      </div>
+      <h3 class="stripe-product">Lotus Lacquer — Outfit Styling</h3>
+      <p class="stripe-amount">$15.00</p>
+      <div class="stripe-form">
+        <div class="input-group">
+          <label>card number</label>
+          <input type="text" placeholder="4242 4242 4242 4242" maxlength="19" oninput="formatCard(this)" />
+        </div>
+        <div class="stripe-row">
+          <div class="input-group">
+            <label>expiry</label>
+            <input type="text" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)" />
+          </div>
+          <div class="input-group">
+            <label>CVC</label>
+            <input type="text" placeholder="123" maxlength="3" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>name on card</label>
+          <input type="text" placeholder="your name" />
+        </div>
+      </div>
+      <button class="next-btn" onclick="completeStripe()">pay $15.00 🌸</button>
+      <button class="back-btn" onclick="closeStripe()" style="margin-top:8px;">cancel</button>
+    </div>
+  </div>
+
+  <script>/* ===========================
+   LOTUS LACQUER — MAIN.JS
+   =========================== */
+
+// ========================
+// PAGE NAVIGATION
+// ========================
+
+function showPage(id) {
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  window.scrollTo(0, 0);
+}
+
+function closePage(id) {
+  const el = document.getElementById(id);
+  el.classList.remove('active');
+  document.body.style.overflow = '';
+  resetFlow(id);
+}
+
+function resetFlow(id) {
+  const overlay = document.getElementById(id);
+  const steps = overlay.querySelectorAll('.flow-step');
+  steps.forEach((s, i) => {
+    s.classList.remove('active');
+    if (i === 0) s.classList.add('active');
+  });
+
+  if (id === 'nail-booking') {
+    document.getElementById('nail-email').value = '';
+    document.getElementById('nail-name').value = '';
+    document.getElementById('time-picker').style.display = 'none';
+    document.getElementById('confirm-nail-btn').disabled = true;
+    selectedDate = null; selectedTime = null;
+    locationChoice = null; policyAgreed = false; nailInspoFiles = [];
+    selectedService = null; selectedServicePrice = 0; selectedAddons = []; selectedAddonsPrice = 0;
+    document.querySelectorAll('.base-service, .addon-item').forEach(el => el.classList.remove('selected'));
+    const pt = document.getElementById('price-total'); if(pt) pt.style.display='none';
+    document.getElementById('nail-inspo-preview').innerHTML = '';
+    document.getElementById('nail-inspo-count').textContent = '0 / 3 photos uploaded';
+    document.getElementById('nail-inspo-zone').style.opacity = '';
+    document.getElementById('nail-inspo-zone').style.pointerEvents = '';
+    document.getElementById('address-input-box').style.display = 'none';
+    document.getElementById('dog-notice').style.display = 'none';
+    document.getElementById('loc-come-to-me').classList.remove('selected');
+    document.getElementById('loc-come-to-her').classList.remove('selected');
+    document.getElementById('nail-step6-next').disabled = true;
+    renderCalendar();
+    document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+  }
+
+  if (id === 'outfit-purchase') {
+    document.getElementById('outfit-name').value = '';
+    document.getElementById('outfit-email').value = '';
+    document.getElementById('outfit-phone').value = '';
+    document.getElementById('closet-preview').innerHTML = '';
+    document.getElementById('inspo-preview').innerHTML = '';
+    document.getElementById('closet-count').textContent = '0 / 26 items uploaded';
+    closetFiles = [];
+    inspoFiles = [];
+  }
+}
+
+// ========================
+// NAIL BOOKING FLOW
+// ========================
+
+
+let selectedService = null;
+let selectedServicePrice = 0;
+let selectedAddons = [];
+let selectedAddonsPrice = 0;
+
+function selectService(el, name, price) {
+  document.querySelectorAll('.base-service').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedService = name;
+  selectedServicePrice = price;
+  updatePriceTotal();
+}
+
+function toggleAddon(el, name, price) {
+  el.classList.toggle('selected');
+  if (el.classList.contains('selected')) {
+    selectedAddons.push(name);
+    selectedAddonsPrice += price;
+  } else {
+    selectedAddons = selectedAddons.filter(a => a !== name);
+    selectedAddonsPrice -= price;
+  }
+  updatePriceTotal();
+}
+
+function updatePriceTotal() {
+  const total = selectedServicePrice + selectedAddonsPrice;
+  const el = document.getElementById('price-total');
+  if (selectedService) {
+    el.style.display = 'flex';
+    document.getElementById('price-total-amount').textContent = '$' + total + (selectedAddons.includes('Intricate Designs') ? '–' + (total + 4) : '');
+  }
+}
+
+let nailInspoFiles = [];
+let locationChoice = null;
+let policyAgreed = false;
+
+function nailNext(step) {
+  if (step === 1) {
+    const email = document.getElementById('nail-email').value.trim();
+    if (!email || !email.includes('@')) { shake(document.getElementById('nail-email')); return; }
+    goToStep('nail-step-1', 'nail-step-2');
+  } else if (step === 2) {
+    const name = document.getElementById('nail-name').value.trim();
+    if (!name) { shake(document.getElementById('nail-name')); return; }
+    goToStep('nail-step-2', 'nail-step-3');
+    initCalendar();
+  } else if (step === 3) {
+    goToStep('nail-step-3', 'nail-step-4');
+  } else if (step === 4) {
+    if (!selectedService) { alert('Please select a service! 💅'); return; }
+    goToStep('nail-step-4', 'nail-step-5');
+  } else if (step === 5) {
+    goToStep('nail-step-5', 'nail-step-6');
+  } else if (step === 6) {
+    if (!locationChoice) return;
+    if (locationChoice === 'come-to-me') {
+      const addr = document.getElementById('client-address').value.trim();
+      if (!addr) { shake(document.getElementById('client-address')); return; }
+    }
+    goToStep('nail-step-6', 'nail-step-7');
+    policyAgreed = false;
+    document.getElementById('agree-check').classList.remove('checked');
+    document.getElementById('confirm-nail-btn').disabled = true;
+  }
+}
+
+function nailBack(step) {
+  if (step === 2) goToStep('nail-step-2', 'nail-step-1');
+  if (step === 3) goToStep('nail-step-3', 'nail-step-2');
+  if (step === 4) goToStep('nail-step-4', 'nail-step-3');
+  if (step === 5) goToStep('nail-step-5', 'nail-step-4');
+  if (step === 6) goToStep('nail-step-6', 'nail-step-5');
+  if (step === 7) goToStep('nail-step-7', 'nail-step-6');
+}
+
+function handleNailInspo(input) {
+  const files = Array.from(input.files);
+  const remaining = 3 - nailInspoFiles.length;
+  const toAdd = files.slice(0, remaining);
+  nailInspoFiles = nailInspoFiles.concat(toAdd);
+  document.getElementById('nail-inspo-count').textContent = nailInspoFiles.length + ' / 3 photos uploaded';
+  const preview = document.getElementById('nail-inspo-preview');
+  toAdd.forEach(file => {
+    const img = document.createElement('img');
+    img.className = 'preview-thumb';
+    img.src = URL.createObjectURL(file);
+    preview.appendChild(img);
+  });
+  if (nailInspoFiles.length >= 3) {
+    document.getElementById('nail-inspo-zone').style.opacity = '0.5';
+    document.getElementById('nail-inspo-zone').style.pointerEvents = 'none';
+  }
+}
+
+function selectLocation(choice) {
+  locationChoice = choice;
+  document.getElementById('loc-come-to-me').classList.toggle('selected', choice === 'come-to-me');
+  document.getElementById('loc-come-to-her').classList.toggle('selected', choice === 'come-to-her');
+  document.getElementById('address-input-box').style.display = choice === 'come-to-me' ? 'block' : 'none';
+  document.getElementById('dog-notice').style.display = choice === 'come-to-her' ? 'block' : 'none';
+  document.getElementById('nail-step6-next').disabled = false;
+}
+
+function toggleAgree() {
+  policyAgreed = !policyAgreed;
+  document.getElementById('agree-check').classList.toggle('checked', policyAgreed);
+  document.getElementById('confirm-nail-btn').disabled = !policyAgreed;
+}
+
+function confirmNail() {
+  const name     = document.getElementById('nail-name').value.trim();
+  const email    = document.getElementById('nail-email').value.trim();
+  const dateStr  = selectedDate ? formatDate(selectedDate) : '';
+  const timeStr  = selectedTime || '';
+  const clientAddress = locationChoice === 'come-to-me'
+    ? document.getElementById('client-address').value.trim() : 'N/A';
+  const locLabel = locationChoice === 'come-to-me'
+    ? 'Coming to client (+$7 travel fee) — Address: ' + clientAddress
+    : 'Client coming to Lotus Lacquer — 155 Shetland Dr., Williamsville, NY';
+  const locDisplay = locationChoice === 'come-to-me'
+    ? '🚗 I come to you (+$7 travel fee) — address sent to your email!'
+    : '🏡 You come to me — address sent to your email!';
+
+  document.getElementById('nail-success-details').innerHTML =
+    '<strong>💅</strong> ' + selectedService + (selectedAddons.length ? ' + ' + selectedAddons.join(', ') : '') + '<br/>' +
+    '<strong>📧</strong> ' + email + '<br/>' +
+    '<strong>👤</strong> ' + name + '<br/>' +
+    '<strong>📅</strong> ' + dateStr + '<br/>' +
+    '<strong>🕐</strong> ' + timeStr + '<br/>' +
+    '<strong>📍</strong> ' + locDisplay + '<br/>' +
+    '<strong>💰</strong> Starts at $25 · cash, PayPal (716) 222-0719, or Zelle (716) 222-0719';
+
+  // 1. Notify YOU (the owner) with full details including address
+  fetch('https://formspree.io/f/xgoqpepj', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      _subject: '💅 New Nail Booking — ' + name + ' on ' + dateStr,
+      name, email, date: dateStr, time: timeStr,
+      service: selectedService + (selectedAddons.length ? ' + ' + selectedAddons.join(', ') : ''),
+      location: locLabel,
+      inspo_photos: nailInspoFiles.length + ' photo(s) uploaded',
+      message:
+        'NEW BOOKING\n' +
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Date: ' + dateStr + '\n' +
+        'Time: ' + timeStr + '\n' +
+        'Location: ' + locLabel + '\n' +
+        'Inspo photos: ' + nailInspoFiles.length
+    })
+  }).catch(() => {});
+
+  // Client confirmation sent manually by owner within 24hrs
+
+  // Save booking slot
+  const slotKey = dateStr + '|' + timeStr;
+  const booked = JSON.parse(localStorage.getItem('bookedSlots') || '[]');
+  booked.push(slotKey);
+  localStorage.setItem('bookedSlots', JSON.stringify(booked));
+
+  goToStep('nail-step-7', 'nail-success');
+}
+
+// ========================
+// CALENDAR
+// ========================
+
+let currentYear  = new Date().getFullYear();
+let currentMonth = new Date().getMonth();
+let selectedDate = null;
+let selectedTime = null;
+
+function initCalendar() {
+  currentYear  = new Date().getFullYear();
+  currentMonth = new Date().getMonth();
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const monthNames = ['January','February','March','April','May','June',
+    'July','August','September','October','November','December'];
+  document.getElementById('cal-month-label').textContent =
+    `${monthNames[currentMonth]} ${currentYear}`;
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  const days = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  days.forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'cal-day-header';
+    h.textContent = d;
+    grid.appendChild(h);
+  });
+
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'cal-day empty';
+    grid.appendChild(empty);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day';
+    cell.textContent = d;
+
+    const cellDate = new Date(currentYear, currentMonth, d);
+    cellDate.setHours(0,0,0,0);
+
+    if (cellDate < today) {
+      cell.classList.add('disabled');
+    } else {
+      if (cellDate.getTime() === today.getTime()) cell.classList.add('today');
+      if (selectedDate && cellDate.getTime() === selectedDate.getTime()) {
+        cell.classList.add('selected');
+      }
+      cell.addEventListener('click', () => selectDay(cellDate, cell));
+    }
+
+    grid.appendChild(cell);
+  }
+}
+
+function selectDay(date, el) {
+  selectedDate = date;
+  document.querySelectorAll('.cal-day.selected').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('time-picker').style.display = 'block';
+  document.getElementById('time-picker').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  refreshBookedSlots();
+  checkNailReady();
+}
+
+function selectTime(btn) {
+  if (btn.classList.contains('booked')) return;
+  document.querySelectorAll('.time-slot.selected').forEach(t => t.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedTime = btn.textContent.trim();
+  checkNailReady();
+}
+
+function refreshBookedSlots() {
+  if (!selectedDate) return;
+  const dateStr = formatDate(selectedDate);
+  const booked = JSON.parse(localStorage.getItem('bookedSlots') || '[]');
+  const disabled = JSON.parse(localStorage.getItem('disabledSlots') || '[]');
+  document.querySelectorAll('.time-slot').forEach(btn => {
+    const slotKey = dateStr + '|' + btn.textContent.trim();
+    btn.classList.remove('booked');
+    btn.style.opacity = '';
+    btn.style.cursor = '';
+    btn.title = '';
+    if (booked.includes(slotKey)) {
+      btn.classList.add('booked');
+      btn.style.opacity = '0.35';
+      btn.style.cursor = 'not-allowed';
+      btn.title = 'already booked';
+    }
+    if (disabled.includes(slotKey)) {
+      btn.classList.add('booked');
+      btn.style.opacity = '0.35';
+      btn.style.cursor = 'not-allowed';
+      btn.title = 'unavailable';
+    }
+  });
+}
+
+function checkNailReady() {
+  const ready = selectedDate && selectedTime;
+  const btn3 = document.getElementById('nail-step3-next');
+  if (btn3) btn3.disabled = !ready;
+}
+
+function changeMonth(dir) {
+  currentMonth += dir;
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  if (currentMonth < 0)  { currentMonth = 11; currentYear--; }
+  renderCalendar();
+}
+
+function formatDate(date) {
+  const months = ['Jan','Feb','Mar','Apr','May','Jun',
+    'Jul','Aug','Sep','Oct','Nov','Dec'];
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  return `${days[date.getDay()]}, ${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+}
+
+// ========================
+// OUTFIT PURCHASE FLOW
+// ========================
+
+let closetFiles = [];
+let inspoFiles  = [];
+
+function outfitNext(step) {
+  if (step === 1) {
+    const name = document.getElementById('outfit-name').value.trim();
+    if (!name) { shake(document.getElementById('outfit-name')); return; }
+    goToStep('outfit-step-1', 'outfit-step-2');
+  } else if (step === 2) {
+    const email = document.getElementById('outfit-email').value.trim();
+    const phone = document.getElementById('outfit-phone').value.trim();
+    if (!email && !phone) {
+      alert('Please enter your email or phone number!');
+      return;
+    }
+    goToStep('outfit-step-2', 'outfit-step-3');
+  }
+}
+
+function outfitBack(step) {
+  if (step === 2) goToStep('outfit-step-2', 'outfit-step-1');
+  if (step === 3) goToStep('outfit-step-3', 'outfit-step-2');
+}
+
+function handleClosetUpload(input) {
+  const files = Array.from(input.files);
+  const remaining = 26 - closetFiles.length;
+  const toAdd = files.slice(0, remaining);
+
+  closetFiles = closetFiles.concat(toAdd);
+  document.getElementById('closet-count').textContent =
+    `${closetFiles.length} / 26 items uploaded`;
+
+  const preview = document.getElementById('closet-preview');
+  toAdd.forEach(file => {
+    const img = document.createElement('img');
+    img.className = 'preview-thumb';
+    img.src = URL.createObjectURL(file);
+    preview.appendChild(img);
+  });
+
+  if (closetFiles.length >= 26) {
+    document.getElementById('closet-zone').style.opacity = '0.5';
+    document.getElementById('closet-zone').style.pointerEvents = 'none';
+    document.getElementById('closet-count').style.color = '#e91e8c';
+    document.getElementById('closet-count').textContent = '26 / 26 ✓ max reached';
+  }
+}
+
+function handleInspoUpload(input) {
+  const files = Array.from(input.files);
+  inspoFiles = inspoFiles.concat(files);
+
+  const preview = document.getElementById('inspo-preview');
+  files.forEach(file => {
+    const img = document.createElement('img');
+    img.className = 'preview-thumb';
+    img.src = URL.createObjectURL(file);
+    preview.appendChild(img);
+  });
+}
+
+function processPurchase() {
+  if (closetFiles.length === 0) {
+    alert('Please upload at least one closet item!');
+    return;
+  }
+  document.getElementById('stripe-modal').classList.add('active');
+}
+
+function processOutfitDirect() {
+  if (closetFiles.length === 0) {
+    alert('Please upload at least one closet item! 👗');
+    return;
+  }
+  const name    = document.getElementById('outfit-name').value.trim();
+  const email   = document.getElementById('outfit-email').value.trim();
+  const phone   = document.getElementById('outfit-phone').value.trim();
+  const contact = email || phone;
+
+  // Notify owner via Formspree
+  fetch('https://formspree.io/f/xgoqpepj', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      _subject: '👗 New Outfit Styling Order — ' + name,
+      name, email, phone,
+      closet_photos: closetFiles.length + ' items uploaded',
+      inspo_photos: inspoFiles.length + ' inspo photos',
+      message: 'NEW OUTFIT ORDER\nName: ' + name + '\nContact: ' + contact + '\nCloset items: ' + closetFiles.length + '\nInspo photos: ' + inspoFiles.length + '\nPayment: $15 via PayPal or Zelle (716) 222-0719'
+    })
+  }).catch(() => {});
+
+  document.getElementById('outfit-success-details').innerHTML =
+    '<strong>👤</strong> ' + name + '<br/>' +
+    '<strong>📬</strong> ' + contact + '<br/>' +
+    '<strong>👗</strong> ' + closetFiles.length + ' closet items uploaded<br/>' +
+    '<strong>📸</strong> ' + inspoFiles.length + ' inspo photos<br/>' +
+    '<strong>💰</strong> Please pay $15 via PayPal or Zelle: (716) 222-0719';
+
+  goToStep('outfit-step-3', 'outfit-success');
+}
+
+function closeStripe() {
+  document.getElementById('stripe-modal').classList.remove('active');
+}
+
+function completeStripe() {
+  // Validate card fields (basic demo validation)
+  const inputs = document.querySelectorAll('.stripe-form input');
+  let allFilled = true;
+  inputs.forEach(inp => {
+    if (!inp.value.trim()) allFilled = false;
+  });
+
+  if (!allFilled) {
+    alert('Please fill in all payment details!');
+    return;
+  }
+
+  closeStripe();
+
+  const name    = document.getElementById('outfit-name').value.trim();
+  const email   = document.getElementById('outfit-email').value.trim();
+  const phone   = document.getElementById('outfit-phone').value.trim();
+  const contact = email || phone;
+
+  document.getElementById('outfit-success-details').innerHTML = `
+    <strong>👤</strong> ${name}<br/>
+    <strong>📬</strong> ${contact}<br/>
+    <strong>👗</strong> ${closetFiles.length} closet items uploaded<br/>
+    <strong>📸</strong> ${inspoFiles.length} inspo photos uploaded<br/>
+    <strong>💳</strong> Payment of $15.00 — confirmed ✓
+  `;
+
+  goToStep('outfit-step-3', 'outfit-success');
+}
+
+// ========================
+// STRIPE CARD FORMATTING
+// ========================
+
+function formatCard(input) {
+  let val = input.value.replace(/\D/g, '').slice(0, 16);
+  val = val.match(/.{1,4}/g)?.join(' ') || val;
+  input.value = val;
+}
+
+function formatExpiry(input) {
+  let val = input.value.replace(/\D/g, '').slice(0, 4);
+  if (val.length >= 2) val = val.slice(0,2) + ' / ' + val.slice(2);
+  input.value = val;
+}
+
+// ========================
+// HELPERS
+// ========================
+
+function goToStep(fromId, toId) {
+  document.getElementById(fromId).classList.remove('active');
+  document.getElementById(toId).classList.add('active');
+  // Scroll to top of container
+  const container = document.querySelector('.flow-container');
+  if (container) container.scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
+function shake(el) {
+  el.style.animation = 'none';
+  el.offsetHeight; // reflow
+  el.style.animation = 'shake 0.4s ease';
+  el.addEventListener('animationend', () => {
+    el.style.animation = '';
+  }, { once: true });
+  el.focus();
+}
+
+// Inject shake keyframe
+const shakeStyle = document.createElement('style');
+shakeStyle.textContent = `
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%      { transform: translateX(-8px); }
+    40%      { transform: translateX(8px); }
+    60%      { transform: translateX(-6px); }
+    80%      { transform: translateX(6px); }
+  }
+`;
+document.head.appendChild(shakeStyle);
+
+// ========================
+// DRAG-AND-DROP SUPPORT
+// ========================
+
+function setupDragDrop(zoneId, handler) {
+  const zone = document.getElementById(zoneId);
+  if (!zone) return;
+
+  zone.addEventListener('dragover', e => {
+    e.preventDefault();
+    zone.style.background = '#fce4ec';
+    zone.style.borderColor = '#e91e8c';
+  });
+
+  zone.addEventListener('dragleave', () => {
+    zone.style.background = '';
+    zone.style.borderColor = '';
+  });
+
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.style.background = '';
+    zone.style.borderColor = '';
+    const files = e.dataTransfer.files;
+    if (files.length) handler({ files });
+  });
+}
+
+// Initialize drag-drop after page loads
+document.addEventListener('DOMContentLoaded', () => {
+  setupDragDrop('closet-zone', handleClosetUpload);
+  setupDragDrop('inspo-zone', handleInspoUpload);
+});
+</script>
+
+<!-- OWNER PANEL -->
+<div class="page-overlay" id="owner-panel">
+  <div class="flow-container">
+    <button class="close-btn" onclick="closePage('owner-panel')">✕</button>
+
+    <div class="flow-step active" id="owner-login">
+      <div class="step-badge">owner access only</div>
+      <div style="font-size:3rem;margin-bottom:1rem;">🔐</div>
+      <h2>owner login</h2>
+      <p class="step-desc">enter your password to manage bookings</p>
+      <div class="input-group">
+        <label>password</label>
+        <input type="password" id="owner-password" placeholder="enter password" onkeydown="if(event.key==='Enter')ownerLogin()" />
+      </div>
+      <button class="next-btn" onclick="ownerLogin()">enter 🌸</button>
+    </div>
+
+    <div class="flow-step" id="owner-dashboard">
+      <div class="step-badge">owner dashboard</div>
+      <h2>manage bookings 🌺</h2>
+      <p class="step-desc">block or open time slots for any date</p>
+
+      <div class="calendar-wrapper" style="margin-bottom:1rem;">
+        <div class="cal-header">
+          <button class="cal-nav" onclick="changeOwnerMonth(-1)">‹</button>
+          <span id="owner-cal-label"></span>
+          <button class="cal-nav" onclick="changeOwnerMonth(1)">›</button>
+        </div>
+        <div class="cal-grid" id="owner-cal-grid"></div>
+      </div>
+
+      <div id="owner-slot-manager" style="display:none;width:100%;">
+        <p class="time-label" id="owner-selected-date-label" style="text-align:center;color:var(--pink-deep);font-family:var(--font-display);font-size:1.1rem;margin-bottom:0.8rem;"></p>
+        <p style="font-family:var(--font-ui);font-size:0.8rem;color:var(--text-light);margin-bottom:0.6rem;">tap a slot to block/unblock it</p>
+        <div class="time-slots" id="owner-time-slots"></div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.8rem;font-family:var(--font-ui);font-size:0.75rem;color:var(--text-light);">
+          <span style="width:14px;height:14px;background:var(--pink-deep);border-radius:3px;display:inline-block;"></span> open &nbsp;&nbsp;
+          <span style="width:14px;height:14px;background:#ddd;border-radius:3px;display:inline-block;"></span> blocked/booked
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem;width:100%;">
+        <p class="time-label">upcoming bookings</p>
+        <div id="owner-bookings-list" style="background:white;border-radius:16px;padding:1rem;font-family:var(--font-ui);font-size:0.85rem;line-height:2;color:var(--text-mid);max-height:220px;overflow-y:auto;"></div>
+      </div>
+
+      <button class="back-btn" style="margin-top:1.5rem;" onclick="clearAllBookings()">🗑 clear all bookings (careful!)</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECRET OWNER TRIGGER: tap footer logo 5 times -->
+<script>
+let footerTaps = 0;
+let footerTimer;
+document.addEventListener('DOMContentLoaded', () => {
+  const logo = document.querySelector('.footer-logo');
+  if (logo) {
+    logo.style.cursor = 'pointer';
+    logo.addEventListener('click', () => {
+      footerTaps++;
+      clearTimeout(footerTimer);
+      footerTimer = setTimeout(() => { footerTaps = 0; }, 3000);
+      if (footerTaps >= 5) {
+        footerTaps = 0;
+        showPage('owner-panel');
+      }
+    });
+  }
+});
+
+const OWNER_PASSWORD = 'Tungplay1234';
+
+let ownerYear  = new Date().getFullYear();
+let ownerMonth = new Date().getMonth();
+let ownerSelectedDate = null;
+
+function ownerLogin() {
+  const pw = document.getElementById('owner-password').value;
+  if (pw === OWNER_PASSWORD) {
+    goToStep('owner-login', 'owner-dashboard');
+    ownerYear  = new Date().getFullYear();
+    ownerMonth = new Date().getMonth();
+    renderOwnerCalendar();
+    renderOwnerBookings();
+  } else {
+    shake(document.getElementById('owner-password'));
+    document.getElementById('owner-password').value = '';
+  }
+}
+
+function renderOwnerCalendar() {
+  const monthNames = ['January','February','March','April','May','June',
+    'July','August','September','October','November','December'];
+  document.getElementById('owner-cal-label').textContent = monthNames[ownerMonth] + ' ' + ownerYear;
+  const grid = document.getElementById('owner-cal-grid');
+  grid.innerHTML = '';
+  const days = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  days.forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'cal-day-header';
+    h.textContent = d;
+    grid.appendChild(h);
+  });
+  const firstDay = new Date(ownerYear, ownerMonth, 1).getDay();
+  const daysInMonth = new Date(ownerYear, ownerMonth + 1, 0).getDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (let i = 0; i < firstDay; i++) {
+    const e = document.createElement('div');
+    e.className = 'cal-day empty';
+    grid.appendChild(e);
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day';
+    cell.textContent = d;
+    const cellDate = new Date(ownerYear, ownerMonth, d);
+    cellDate.setHours(0,0,0,0);
+    if (cellDate < today) { cell.classList.add('disabled'); }
+    else {
+      if (cellDate.getTime() === today.getTime()) cell.classList.add('today');
+      cell.addEventListener('click', () => selectOwnerDay(cellDate, cell));
+    }
+    grid.appendChild(cell);
+  }
+}
+
+function selectOwnerDay(date, el) {
+  ownerSelectedDate = date;
+  document.querySelectorAll('#owner-cal-grid .cal-day.selected').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('owner-slot-manager').style.display = 'block';
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const label = dayNames[date.getDay()] + ', ' + months[date.getMonth()] + ' ' + date.getDate() + ', ' + date.getFullYear();
+  document.getElementById('owner-selected-date-label').textContent = label;
+  renderOwnerSlots(label);
+}
+
+function renderOwnerSlots(dateStr) {
+  const times = ['10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
+  const booked = JSON.parse(localStorage.getItem('bookedSlots') || '[]');
+  const disabled = JSON.parse(localStorage.getItem('disabledSlots') || '[]');
+  const container = document.getElementById('owner-time-slots');
+  container.innerHTML = '';
+  times.forEach(t => {
+    const key = dateStr + '|' + t;
+    const btn = document.createElement('button');
+    btn.className = 'time-slot';
+    btn.textContent = t;
+    const isBooked = booked.includes(key);
+    const isDisabled = disabled.includes(key);
+    if (isBooked) {
+      btn.style.opacity = '0.4';
+      btn.style.background = '#eee';
+      btn.title = 'customer booked';
+      btn.style.cursor = 'default';
+    } else if (isDisabled) {
+      btn.style.opacity = '0.4';
+      btn.style.background = '#eee';
+      btn.title = 'click to unblock';
+      btn.addEventListener('click', () => toggleOwnerSlot(key, dateStr));
+    } else {
+      btn.classList.add('selected');
+      btn.title = 'click to block';
+      btn.addEventListener('click', () => toggleOwnerSlot(key, dateStr));
+    }
+    container.appendChild(btn);
+  });
+}
+
+function toggleOwnerSlot(key, dateStr) {
+  let disabled = JSON.parse(localStorage.getItem('disabledSlots') || '[]');
+  if (disabled.includes(key)) {
+    disabled = disabled.filter(k => k !== key);
+  } else {
+    disabled.push(key);
+  }
+  localStorage.setItem('disabledSlots', JSON.stringify(disabled));
+  renderOwnerSlots(dateStr);
+}
+
+function renderOwnerBookings() {
+  const booked = JSON.parse(localStorage.getItem('bookedSlots') || '[]');
+  const el = document.getElementById('owner-bookings-list');
+  if (booked.length === 0) {
+    el.innerHTML = '<span style="color:var(--text-light)">no bookings yet 🌸</span>';
+    return;
+  }
+  el.innerHTML = booked.map(b => {
+    const parts = b.split('|');
+    return '📅 ' + parts[0] + ' &nbsp; 🕐 ' + parts[1];
+  }).join('<br/>');
+}
+
+function clearAllBookings() {
+  if (confirm('Clear ALL bookings? This cannot be undone!')) {
+    localStorage.removeItem('bookedSlots');
+    renderOwnerBookings();
+    renderOwnerSlots(document.getElementById('owner-selected-date-label').textContent);
+  }
+}
+
+function changeOwnerMonth(dir) {
+  ownerMonth += dir;
+  if (ownerMonth > 11) { ownerMonth = 0; ownerYear++; }
+  if (ownerMonth < 0)  { ownerMonth = 11; ownerYear--; }
+  renderOwnerCalendar();
+}
+</script>
+
+</body>
+</html>
